@@ -7,14 +7,16 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     :root {
-      --bg: #11151d;
-      --card: #1e799f;
-      --card-2: #1e293b;
-      --text: #523fb0;
-      --muted: #132237;
-      --accent: #174052;
-      --accent-2: #13341f;
-      --border: #081c3f;
+      --bg: #f6f4fb;          /* Soft pastel lavender-white background */
+      --card: #ffffff;        /* Clean white card surface */
+      --card-2: #f1eef9;      /* Soft lavender input/surface */
+      --text: #3d3b52;        /* Gentle dark slate text for readability */
+      --muted: #7b7894;       /* Muted purple-gray secondary text */
+      --accent: #a7c7e7;      /* Pastel baby blue */
+      --accent-dark: #4a6b8a; /* Readable blue for headings */
+      --accent-2: #76b89e;    /* Soft mint green */
+      --accent-2-bg: #e4f6ee; /* Pastel mint tint */
+      --border: #e4dff0;      /* Soft pastel border */
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
@@ -23,67 +25,93 @@
 
     header {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 16px; background: var(--card); border: 1px solid var(--border);
-      padding: 20px 24px; border-radius: 16px; margin-bottom: 24px;
+      gap: 16px; background: linear-gradient(135deg, #e8f1fb 0%, #f3e8ff 100%);
+      border: 1px solid var(--border);
+      padding: 22px 26px; border-radius: 18px; margin-bottom: 24px;
+      box-shadow: 0 4px 16px rgba(130, 120, 170, 0.08);
     }
-    header h1 { font-size: 1.5rem; color: var(--accent); }
-    header p { color: var(--muted); font-size: 0.92rem; }
+    header h1 { font-size: 1.5rem; color: #44406b; }
+    header p { color: var(--muted); font-size: 0.92rem; margin-top: 2px; }
 
     .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     select, button {
-      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+      background: #ffffff; color: var(--text); border: 1px solid var(--border);
       padding: 10px 14px; border-radius: 10px; font-size: 0.9rem; cursor: pointer;
+      transition: all 0.2s ease;
     }
+    select:focus { outline: 2px solid var(--accent); }
     button.primary {
-      background: var(--accent); color: #061224; font-weight: 700; border: none;
+      background: #b8d8f8; color: #2b4560; font-weight: 700; border: 1px solid #a2c8ef;
     }
-    button.primary:hover { opacity: 0.92; }
+    button.primary:hover { background: #a4cbf3; }
 
     .pipeline-steps {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px; margin-bottom: 24px;
     }
     .step {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+      box-shadow: 0 3px 10px rgba(130, 120, 170, 0.05);
     }
     .step .badge {
-      display: inline-block; font-size: 0.75rem; font-weight: 700;
-      padding: 3px 8px; border-radius: 999px; background: rgba(56, 189, 248, 0.15);
-      color: var(--accent); margin-bottom: 8px;
+      display: inline-block; font-size: 0.72rem; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
     }
-    .step h3 { font-size: 1rem; margin-bottom: 4px; }
+    .step:nth-child(1) .badge { background: #e3f2fd; color: #3b6ea5; }
+    .step:nth-child(2) .badge { background: #f3e5f5; color: #7b4c94; }
+    .step:nth-child(3) .badge { background: #e4f6ee; color: #397a5e; }
+    .step:nth-child(4) .badge { background: #fff0e5; color: #a6633c; }
+    .step h3 { font-size: 1rem; margin-bottom: 4px; color: #44406b; }
     .step p { font-size: 0.85rem; color: var(--muted); }
+    .step code {
+      background: var(--card-2); padding: 1px 5px; border-radius: 4px;
+      font-size: 0.8rem; color: #5f4b8b;
+    }
 
     .kpis {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 14px; margin-bottom: 24px;
     }
     .kpi {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+      border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px;
+      box-shadow: 0 3px 10px rgba(130, 120, 170, 0.05);
     }
-    .kpi span { font-size: 0.82rem; color: var(--muted); }
-    .kpi strong { display: block; font-size: 1.6rem; margin-top: 6px; color: var(--accent-2); }
+    .kpi:nth-child(1) { background: #fff5f0; } /* Pastel Peach */
+    .kpi:nth-child(2) { background: #eef6fc; } /* Pastel Blue */
+    .kpi:nth-child(3) { background: #eefaf4; } /* Pastel Mint */
+    .kpi:nth-child(4) { background: #f5f0ff; } /* Pastel Lavender */
+
+    .kpi span { font-size: 0.84rem; color: var(--muted); font-weight: 500; }
+    .kpi strong { display: block; font-size: 1.7rem; margin-top: 6px; color: #3d3b52; }
 
     .grid-2 {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      display: grid; grid-template-columns: repeat(2, 1fr);
       gap: 18px; margin-bottom: 24px;
     }
+    @media (max-width: 780px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
-      margin-bottom: 24px;
+      margin-bottom: 24px; box-shadow: 0 3px 12px rgba(130, 120, 170, 0.06);
     }
     .grid-2 .card { margin-bottom: 0; }
-    .card h2 { font-size: 1.05rem; margin-bottom: 12px; color: #e2e8f0; }
+    .card h2 { font-size: 1.05rem; margin-bottom: 14px; color: #44406b; }
 
     pre {
-      background: #060a13; border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px; color: #cbd5e1; font-size: 0.84rem; overflow-x: auto; max-height: 300px;
+      background: #f8f6fc; border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; color: #4a4568; font-size: 0.84rem; overflow-x: auto; max-height: 300px;
     }
 
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-weight: 600; }
-    .status-ok { color: var(--accent-2); font-weight: 600; }
+    th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; background: #faf8fe; }
+    tbody tr:hover { background: #faf8fe; }
+    .status-ok {
+      display: inline-block; background: var(--accent-2-bg); color: #2f7a5b;
+      padding: 3px 10px; border-radius: 999px; font-weight: 600; font-size: 0.8rem;
+    }
   </style>
 </head>
 <body>
@@ -211,15 +239,15 @@
             label,
             data: values,
             backgroundColor: colors,
-            borderRadius: 6
+            borderRadius: 8
           }]
         },
         options: {
           responsive: true,
           plugins: { legend: { display: false } },
           scales: {
-            x: { ticks: { color: "#94a3b8" }, grid: { color: "#1e293b" } },
-            y: { ticks: { color: "#94a3b8" }, grid: { color: "#1e293b" } }
+            x: { ticks: { color: "#7b7894" }, grid: { display: false } },
+            y: { ticks: { color: "#7b7894" }, grid: { color: "#eeeaf7" } }
           }
         }
       });
@@ -229,28 +257,28 @@
       "tempChart",
       "Temperature (°C)",
       cities.map(c => cityData[c].temp),
-      ["#637ce0", "#9ab5f0", "#cad5e8", "#e8d3c8", "#e6a68c", "#d46a55"]
+      ["#f8ad9d", "#fbc4ab", "#ffdab9", "#f9c6c9", "#f4acb7", "#e8a598"]
     );
 
     makeBarChart(
       "humidityChart",
       "Humidity (%)",
       cities.map(c => cityData[c].humidity),
-      ["#164e87", "#2b6ca3", "#5690b8", "#8eb8cf", "#bbd4e3", "#dce8f2"]
+      ["#a2d2ff", "#bde0fe", "#90dbf4", "#a9def9", "#b5e2fa", "#c7e7ff"]
     );
 
     makeBarChart(
       "windChart",
       "Wind Speed (m/s)",
       cities.map(c => cityData[c].wind),
-      ["#115c2b", "#2f7d46", "#5da36b", "#8ec793", "#b8deb9", "#e0f0df"]
+      ["#95d5b2", "#b7e4c7", "#a8e6cf", "#c1e1c1", "#d8f3dc", "#b5ead7"]
     );
 
     makeBarChart(
       "pressureChart",
       "Pressure (hPa)",
       cities.map(c => cityData[c].pressure),
-      ["#4c2c73", "#6b5491", "#8c7cad", "#ada3c7", "#ccc6de", "#e8e6f0"]
+      ["#cdb4db", "#d8bbff", "#e0aaff", "#c8b6ff", "#dec9e9", "#e2cfea"]
     );
 
     function updateCityView(city) {
@@ -289,7 +317,7 @@
             <td>${r.humidity}%</td>
             <td>${r.wind} m/s</td>
             <td>${r.pressure} hPa</td>
-            <td class="status-ok">Valid</td>
+            <td><span class="status-ok">Valid</span></td>
           </tr>
         `;
       }).join("");
