@@ -54,7 +54,10 @@ if len(raw_data_list) > 0:
     # B. LOAD (SQLite Database me Save Karna)
     engine = create_engine('sqlite:///weather_data.db')
     df.to_sql('city_weather', con=engine, if_exists='replace', index=False)
-
+    # CSV me bhi save karna (viva requirement)
+    df.to_csv('weather_data.csv', index=False)
+    print("Data successfully saved into 'weather_data.csv'!")
+    
     print("\nData successfully loaded into 'weather_data.db'!")
 else:
     print("\nError: No data was fetched. Please check your API key!")
