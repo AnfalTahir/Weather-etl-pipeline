@@ -5,10 +5,10 @@ from pydantic import BaseModel
 from sqlalchemy import create_engine
 from dotenv import load_dotenv
 
-# .env file se variables load karna
+# To load variables from .env file
 load_dotenv()
 
-# Environment variable se API key uthana
+# To use API key from environmental variables
 API_KEY = os.getenv("OPENWEATHER_API_KEY")  
 CITIES = ["Karachi", "Lahore", "Islamabad", "London", "Tokyo", "Turkey"]
 
@@ -31,7 +31,7 @@ for city in CITIES:
     if response.status_code == 200:
         data = response.json()
         
-        # Pydantic se validate aur structure karna
+        # To validate aur structure from pydantics
         validated_data = WeatherData(
             city=data["name"],
             temperature=data["main"]["temp"],
@@ -45,7 +45,7 @@ for city in CITIES:
     else:
         print(f"Failed to fetch data for {city}. Status code: {response.status_code}")
 
-# Check karein ke data aaya hai ya nahi
+# To check data state
 if len(raw_data_list) > 0:
     df = pd.DataFrame(raw_data_list)
     print("\n--- Transformed Data (With Wind Speed & Pressure) ---")
@@ -54,7 +54,7 @@ if len(raw_data_list) > 0:
     # B. LOAD (SQLite Database me Save Karna)
     engine = create_engine('sqlite:///weather_data.db')
     df.to_sql('city_weather', con=engine, if_exists='replace', index=False)
-    # CSV me bhi save karna (viva requirement)
+    # To save in CSV
     df.to_csv('weather_data.csv', index=False)
     print("Data successfully saved into 'weather_data.csv'!")
     
