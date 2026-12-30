@@ -3,19 +3,19 @@ import sqlite3
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-# 1. Database se data read karein
+
 conn = sqlite3.connect('weather_data.db')
 df = pd.read_sql('SELECT * FROM city_weather', conn)
 conn.close()
-
+#  To read data from database
 print("--- Loaded Data from Database ---")
 print(df)
 
-# 2. Basic Summary Statistics
+#  Basic Summary Statistics
 print("\n--- Summary Statistics ---")
 print(df.describe())
 
-# 3. Visualizations (4 Graphs: Temp, Humidity, Wind Speed, Pressure)
+#  Visualizations (4 Graphs: Temp, Humidity, Wind Speed, Pressure)
 sns.set_theme(style="whitegrid")
 plt.figure(figsize=(14, 10))
 
@@ -49,9 +49,12 @@ plt.ylabel('Pressure (hPa)')
 
 plt.tight_layout()
 
-# Graph ko save karna
+# To save Graph
 plt.savefig('weather_eda_analysis.png')
 print("\nAll 4 EDA Graphs successfully generated and saved as 'weather_eda_analysis.png'!")
 
-# Graph screen par show karne ke liye
+# To show on screen
 plt.show()
+# CSV file
+df.to_csv("weather_data.csv", index=False)
+print("Saved weather_data.csv")
